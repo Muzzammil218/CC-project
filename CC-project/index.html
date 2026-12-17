@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CloudDrive - Secure Cloud Storage</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- Material Icons -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="auth-container">
+        <div id="setup-notice" class="setup-notice" role="alert" hidden>
+            <strong>One-time setup required</strong>
+            <span>Connect a free Supabase project to enable accounts and file storage. Follow the steps in <a href="SSETUP_QUICK_GUIDE.md" target="_blank" rel="noopener">the quick setup guide</a>.</span>
+        </div>
+        <div class="auth-card">
+            <div class="logo">
+                <span class="material-icons">cloud_upload</span>
+                <h1>CloudDrive</h1>
+            </div>
+            <h2>Welcome</h2>
+            <p>Sign in to access your files</p>
+            <form id="login-form">
+                <div class="input-group">
+                    <input type="email" id="login-email" required autocomplete="email" placeholder="Email" aria-label="Email">
+                </div>
+                <div class="input-group">
+                    <input type="password" id="login-password" required autocomplete="current-password" placeholder="Password" aria-label="Password">
+                </div>
+                <button type="submit" class="btn-primary">Login</button>
+            </form>
+            <p class="auth-switch">Don't have an account? <a href="#" id="show-signup">Sign Up</a></p>
+        </div>
+
+        <div class="auth-card hidden" id="signup-card">
+            <div class="logo">
+                <span class="material-icons">cloud_upload</span>
+                <h1>CloudDrive</h1>
+            </div>
+            <h2>Create Account</h2>
+            <p>Join CloudDrive today</p>
+            <form id="signup-form">
+                <div class="input-group">
+                    <input type="email" id="signup-email" required autocomplete="email" placeholder="Email" aria-label="Email">
+                </div>
+                <div class="input-group">
+                    <input type="password" id="signup-password" required minlength="6" autocomplete="new-password" placeholder="Password (at least 6 characters)" aria-label="Password (at least 6 characters)">
+                </div>
+                <button type="submit" class="btn-primary">Sign Up</button>
+            </form>
+            <p class="auth-switch">Already have an account? <a href="#" id="show-login">Login</a></p>
+        </div>
+    </div>
+
+    <!-- Main App Container (Hidden by default) -->
+    <div id="app-container" class="hidden">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <span class="material-icons">cloud</span>
+                <h2>CloudDrive</h2>
+            </div>
+            <div class="user-info">
+                <span id="user-email">user@example.com</span>
+                <button id="logout-btn" class="btn-icon" title="Logout">
+                    <span class="material-icons">logout</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="toolbar">
+                <button id="upload-btn" class="btn-primary" title="Upload File">
+                    <span class="material-icons">add</span> New Upload
+                </button>
+                <div class="search-box">
+                    <span class="material-icons">search</span>
+                    <input type="text" id="search-input" placeholder="Search files...">
+                </div>
+            </div>
+
+            <div class="storage-info">
+                <div class="progress-bar" role="progressbar" aria-label="Storage used" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                    <div id="storage-progress" class="progress-fill"></div>
+                </div>
+                <p><span id="used-storage">0 B</span> / 1 GB used (free plan reference)</p>
+            </div>
+
+            <div class="files-container">
+                <div class="table-header">
+                    <div class="col-name">Name</div>
+                    <div class="col-size">Size</div>
+                    <div class="col-date">Uploaded</div>
+                    <div class="col-actions">Actions</div>
+                </div>
+                <div id="files-list" class="files-list" aria-live="polite">
+                    <!-- Files will be inserted here by JavaScript -->
+                    <div class="loading-message">
+                        <span class="material-icons spinning">refresh</span>
+                        Loading files...
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Hidden File Input -->
+        <input type="file" id="file-input" hidden>
+    </div>
+
+    <!-- Supabase-backed application -->
+    <script type="module" src="script.js"></script>
+</body>
+</html>
